@@ -43,5 +43,4 @@ import Event_modal from "@/components/Event_modal.vue";
   height: 100dvh;
   position: relative;
 }
-
 </style>

@@ -23,12 +23,13 @@
 </template>
 
 <script setup>
-import { ref, onMounted } from "vue";
+import { ref, onMounted, watch } from "vue";
 import { useRouter } from "vue-router";
 
 const router = useRouter();
 
 const eventModal = ref(true);
+
 // 오늘 날짜 문자열 생성 (예: "2025-10-22")
 const todayStr = new Date().toISOString().split("T")[0];
 const todayClose = () => {
@@ -39,6 +40,7 @@ const todayClose = () => {
 const closeModal = () => {
   eventModal.value = false;
 };
+
 // 페이지 로드시 확인
 onMounted(() => {
   const savedDate = localStorage.getItem("hideEventModalDate");
@@ -124,15 +126,24 @@ $border-grad: linear-gradient(135deg, $g1 0%, $g2 25%, $g3 60%, $g4 100%);
       inset: 1px 1px auto 1px;
       height: 90%;
       border-radius: 50px;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0));
+      background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.2),
+        rgba(255, 255, 255, 0)
+      );
       pointer-events: none;
     }
 
     &:hover {
       color: #061c34;
-      background: linear-gradient(rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.1)) padding-box,
+      background: linear-gradient(
+            rgba(255, 255, 255, 0.1),
+            rgba(255, 255, 255, 0.1)
+          )
+          padding-box,
         $border-grad border-box;
-      box-shadow: 0 0 0 0.5px $bd-alpha inset, 0 8px 28px rgba(33, 150, 243, 0.28),
+      box-shadow: 0 0 0 0.5px $bd-alpha inset,
+        0 8px 28px rgba(33, 150, 243, 0.28),
         /* 블루 글로우 */ 0 6px 24px rgba(0, 0, 0, 0.25);
     }
   }
